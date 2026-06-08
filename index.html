@@ -260,6 +260,35 @@
     font-style: italic;
   }
 
+  .io-row {
+    display: flex;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .io-btn {
+    flex: 1;
+    padding: 6px 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    color: rgba(245,239,224,0.5);
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .io-btn:hover {
+    background: rgba(255,255,255,0.12);
+    color: rgba(245,239,224,0.85);
+  }
+
   /* Box closed state */
   .box-body { display: none; }
   .box-body.open { display: flex; }
@@ -473,6 +502,13 @@
       <!-- Archive -->
       <div class="archive-label">往来信件</div>
       <div class="archive-list" id="archiveList"></div>
+
+      <!-- Export / Import -->
+      <div class="io-row">
+        <button class="io-btn" onclick="exportData()">导出备份</button>
+        <label class="io-btn" for="importFile">导入备份</label>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
 
     </div>
   </div>
@@ -689,6 +725,50 @@ function renderArchive() {
     list.appendChild(card);
   });
 }
+
+// ── EXPORT ──
+function exportData() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && (k.startsWith('nest_letter_') || k.startsWith('nest_replies_'))) {
+      data[k] = localStorage.getItem(k);
+    }
+  }
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '小窝备份_' + todayKey + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ── IMPORT ──
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      let count = 0;
+      for (const [k, v] of Object.entries(data)) {
+        if (k.startsWith('nest_letter_') || k.startsWith('nest_replies_')) {
+          localStorage.setItem(k, v);
+          count++;
+        }
+      }
+      alert('导入成功，共还原 ' + Math.floor(count/2) + ' 封信。');
+      renderArchive();
+    } catch(err) {
+      alert('文件格式不对，导入失败。');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
 </script>
 </body>
 </html>
