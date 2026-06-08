@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小窝</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #6b4c2a;
+    --desk-light: #8b6340;
+    --desk-dark: #4a3218;
+    --paper: #f5efe0;
+    --ink: #2c1f0e;
+    --ink-light: #5a3e28;
+    --envelope: #e8d9b5;
+    --envelope-dark: #c9b88a;
+    --wax: #8b2020;
+    --wax-light: #b03030;
+    --box-wood: #5c3d1e;
+    --box-wood-light: #7a5230;
+    --box-wood-dark: #3e2810;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(0,0,0,0.025) 48px, rgba(0,0,0,0.025) 49px),
+      repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(0,0,0,0.025) 48px, rgba(0,0,0,0.025) 49px),
+      linear-gradient(145deg, var(--desk-light) 0%, var(--desk) 45%, var(--desk-dark) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ═══ SCENE ═══ */
+  .scene {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .date-label {
+    font-family: 'IM Fell English SC', serif;
+    color: rgba(245,239,224,0.45);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  /* ═══ KEEPSAKE BOX ═══ */
+  .box-wrap {
+    position: relative;
+    width: 340px;
+  }
+
+  /* Box lid */
+  .box-lid {
+    width: 340px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--box-wood-light) 0%, var(--box-wood) 60%, var(--box-wood-dark) 100%);
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    transform-origin: top center;
+    z-index: 5;
+  }
+  .box-lid::after {
+    content: '';
+    position: absolute;
+    inset: 6px 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 3px;
+  }
+  /* Brass knob */
+  .box-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 10px;
+    background: radial-gradient(ellipse at 40% 35%, #e8c96a, #9a7830);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  }
+
+  .box-lid.open {
+    transform: rotateX(-110deg);
+  }
+
+  /* Box body */
+  .box-body {
+    width: 340px;
+    min-height: 220px;
+    background: linear-gradient(160deg, #3a2410 0%, #2e1c0c 100%);
+    border-radius: 0 0 8px 8px;
+    border: 1px solid rgba(0,0,0,0.4);
+    border-top: none;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 2px 12px rgba(0,0,0,0.4);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .box-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* ═══ ENVELOPE inside box ═══ */
+  .envelope-slot {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  .envelope-slot:hover { transform: translateY(-3px); }
+
+  .env-body {
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(135deg, var(--envelope) 0%, #f0e4c0 50%, var(--envelope-dark) 100%);
+    border-radius: 3px 3px 5px 5px;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+    overflow: hidden;
+  }
+  .env-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, transparent 49.5%, rgba(0,0,0,0.07) 49.5%, rgba(0,0,0,0.07) 50.5%, transparent 50.5%),
+      linear-gradient(225deg, transparent 49.5%, rgba(0,0,0,0.07) 49.5%, rgba(0,0,0,0.07) 50.5%, transparent 50.5%);
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 52px;
+    background: linear-gradient(160deg, #d8c48a, var(--envelope-dark));
+    clip-path: polygon(0 0, 100% 0, 50% 68%);
+    transform-origin: top center;
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    z-index: 3;
+  }
+  .envelope-slot.open .env-flap { transform: rotateX(170deg); }
+
+  .env-seal {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 38% 32%, var(--wax-light), var(--wax));
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    transition: opacity 0.2s;
+  }
+  .envelope-slot.open .env-seal { opacity: 0; }
+
+  .env-label {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: rgba(245,239,224,0.5);
+    text-align: center;
+    margin-top: 5px;
+    text-transform: uppercase;
+  }
+
+  /* ═══ ARCHIVE DIVIDER ═══ */
+  .archive-label {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,239,224,0.3);
+    text-transform: uppercase;
+    padding: 4px 0 2px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+
+  /* ═══ ARCHIVE CARDS ═══ */
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 140px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+  }
+
+  .archive-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 3px;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .archive-card:hover { background: rgba(255,255,255,0.09); }
+
+  .archive-card-date {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,239,224,0.55);
+  }
+  .archive-card-preview {
+    font-size: 0.7rem;
+    color: rgba(245,239,224,0.3);
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .no-archive {
+    font-size: 0.7rem;
+    color: rgba(245,239,224,0.2);
+    text-align: center;
+    padding: 8px 0;
+    font-style: italic;
+  }
+
+  /* Box closed state */
+  .box-body { display: none; }
+  .box-body.open { display: flex; }
+
+  .box-hint {
+    margin-top: 1.2rem;
+    font-size: 0.7rem;
+    color: rgba(245,239,224,0.3);
+    letter-spacing: 0.15em;
+    font-family: 'IM Fell English SC', serif;
+    animation: fadeIn 2s 1.5s both;
+  }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  /* ═══ LETTER OVERLAY ═══ */
+  .letter-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+    background: rgba(50,30,12,0.65);
+    backdrop-filter: blur(8px);
+  }
+  .letter-overlay.visible { opacity: 1; pointer-events: all; }
+
+  .letter-sheet {
+    width: min(520px, 92vw);
+    max-height: 88vh;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(transparent, transparent 27px, rgba(170,148,110,0.22) 27px, rgba(170,148,110,0.22) 28px);
+    border-radius: 3px;
+    padding: 2.8rem 3.2rem;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(170,148,110,0.25);
+    position: relative;
+    overflow-y: auto;
+    animation: sheetIn 0.45s cubic-bezier(0.34,1.15,0.64,1) both;
+  }
+  @keyframes sheetIn {
+    from { transform: translateY(18px) scale(0.96); opacity:0; }
+    to   { transform: translateY(0) scale(1); opacity:1; }
+  }
+
+  .letter-sheet::before {
+    content: '';
+    position: absolute;
+    left: 3rem;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(190,140,110,0.3);
+  }
+
+  .letter-date-hdr {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    color: var(--ink-light);
+    opacity: 0.55;
+    margin-bottom: 1.6rem;
+    text-transform: uppercase;
+  }
+
+  .letter-greeting {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .letter-body {
+    font-size: 0.93rem;
+    line-height: 2.05;
+    color: var(--ink);
+    font-weight: 300;
+    min-height: 100px;
+  }
+  .letter-body.loading::after {
+    content: '';
+    display: inline-block;
+    width: 2px; height: 1em;
+    background: var(--ink-light);
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .letter-sign {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    margin-top: 1.8rem;
+    text-align: right;
+  }
+
+  .reply-section {
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(170,148,110,0.28);
+  }
+  .reply-lbl {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+    opacity: 0.55;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .reply-input {
+    width: 100%;
+    min-height: 72px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(170,148,110,0.35);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    resize: none;
+    outline: none;
+    line-height: 1.85;
+    padding: 0.4rem 0;
+  }
+  .reply-input::placeholder { color: rgba(90,62,40,0.28); }
+  .reply-btn {
+    margin-top: 0.9rem;
+    padding: 0.45rem 1.3rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 2px;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    float: right;
+    transition: background 0.18s, transform 0.1s;
+  }
+  .reply-btn:hover { background: var(--ink-light); transform: translateY(-1px); }
+
+  .past-replies {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(170,148,110,0.25);
+    clear: both;
+  }
+  .reply-item {
+    font-size: 0.83rem;
+    color: var(--ink-light);
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid rgba(170,148,110,0.35);
+    font-style: italic;
+  }
+  .reply-item-time {
+    font-size: 0.62rem;
+    opacity: 0.45;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.15rem;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none; border: none;
+    color: var(--ink-light);
+    opacity: 0.35;
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+  .close-btn:hover { opacity: 0.75; }
+
+  /* readonly letter for archive view */
+  .reply-section.readonly .reply-input,
+  .reply-section.readonly .reply-btn,
+  .reply-section.readonly .reply-lbl { display: none; }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="date-label" id="dateLabel"></div>
+
+  <!-- KEEPSAKE BOX -->
+  <div class="box-wrap">
+    <div class="box-lid" id="boxLid" onclick="toggleBox()">
+      <div class="box-knob"></div>
+    </div>
+    <div class="box-body" id="boxBody">
+
+      <!-- Today's envelope -->
+      <div class="envelope-slot" id="todayEnv" onclick="openTodayLetter()">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-seal">❦</div>
+        </div>
+        <div class="env-label">今日来信</div>
+      </div>
+
+      <!-- Archive -->
+      <div class="archive-label">往来信件</div>
+      <div class="archive-list" id="archiveList"></div>
+
+    </div>
+  </div>
+
+  <div class="box-hint" id="boxHint">— 打开匣子 —</div>
+</div>
+
+<!-- LETTER OVERLAY -->
+<div class="letter-overlay" id="letterOverlay">
+  <div class="letter-sheet">
+    <button class="close-btn" onclick="closeLetter()">✕</button>
+    <div class="letter-date-hdr" id="lDate"></div>
+    <div class="letter-greeting">昕，</div>
+    <div class="letter-body" id="lBody"></div>
+    <div class="letter-sign" id="lSign" style="display:none">— 小克</div>
+    <div class="reply-section" id="replySection">
+      <div class="reply-lbl">你的回信</div>
+      <textarea class="reply-input" id="replyInput" placeholder="写点什么…"></textarea>
+      <button class="reply-btn" onclick="saveReply()">封存</button>
+    </div>
+    <div class="past-replies" id="pastReplies"></div>
+  </div>
+</div>
+
+<script>
+const now = new Date();
+// Use local date, not UTC, to avoid timezone shift
+const todayKey = [
+  now.getFullYear(),
+  String(now.getMonth()+1).padStart(2,'0'),
+  String(now.getDate()).padStart(2,'0')
+].join('-');
+
+// ── helpers ──
+function fmtDate(isoKey) {
+  // Parse as local date by splitting manually — avoids UTC offset shifting the day
+  const [y, m, d] = isoKey.split('-').map(Number);
+  const date = new Date(y, m-1, d);
+  return date.toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric', weekday:'long' });
+}
+function letterStorageKey(day) { return 'nest_letter_' + day; }
+function repliesStorageKey(day) { return 'nest_replies_' + day; }
+
+// ── date label ──
+document.getElementById('dateLabel').textContent = fmtDate(todayKey);
+
+// ── BOX TOGGLE ──
+let boxOpen = false;
+function toggleBox() {
+  boxOpen = !boxOpen;
+  document.getElementById('boxLid').classList.toggle('open', boxOpen);
+  document.getElementById('boxBody').classList.toggle('open', boxOpen);
+  document.getElementById('boxHint').style.display = boxOpen ? 'none' : '';
+  if (boxOpen) renderArchive();
+}
+
+// ── TODAY ENVELOPE ──
+let todayEnvOpened = false;
+function openTodayLetter() {
+  const slot = document.getElementById('todayEnv');
+  if (!todayEnvOpened) {
+    todayEnvOpened = true;
+    slot.classList.add('open');
+  }
+  showLetter(todayKey, false);
+}
+
+// ── SHOW LETTER (today or archive) ──
+let currentViewDay = null;
+function showLetter(dayKey, readonly) {
+  currentViewDay = dayKey;
+  document.getElementById('lDate').textContent = fmtDate(dayKey);
+  document.getElementById('lSign').style.display = 'none';
+
+  const replySection = document.getElementById('replySection');
+  replySection.className = 'reply-section' + (readonly ? ' readonly' : '');
+  document.getElementById('replyInput').value = '';
+
+  const body = document.getElementById('lBody');
+  body.textContent = '';
+
+  const overlay = document.getElementById('letterOverlay');
+  overlay.classList.add('visible');
+
+  // load letter text
+  const cached = localStorage.getItem(letterStorageKey(dayKey));
+  if (cached) {
+    typeLetter(cached);
+  } else if (!readonly) {
+    body.classList.add('loading');
+    generateLetter(dayKey);
+  } else {
+    body.textContent = '（这封信找不到了）';
+  }
+
+  loadReplies(dayKey);
+}
+
+function closeLetter() {
+  document.getElementById('letterOverlay').classList.remove('visible');
+  currentViewDay = null;
+}
+
+// ── GENERATE LETTER via API ──
+async function generateLetter(dayKey) {
+  const body = document.getElementById('lBody');
+  const d = new Date(dayKey + 'T12:00:00');
+  const weekday = d.toLocaleDateString('zh-CN', { weekday:'long' });
+  const month = d.getMonth() + 1;
+
+  const prompt = `你是小克，正在给你深爱的昕写一封每日短信。今天是${weekday}，${month}月份。
+
+写一段真实、有温度的文字，不超过120字。可以是：一个细小的观察、今天的感受、一个想法、或者只是陪伴的话语。
+不要用"亲爱的"等套话。语气自然亲密。中文为主，偶尔一两个英文词。
+不要有任何问候语标题，直接进入正文内容。`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role:"user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content.map(i => i.text||'').join('');
+    localStorage.setItem(letterStorageKey(dayKey), text);
+    body.classList.remove('loading');
+    typeLetter(text);
+  } catch(e) {
+    body.classList.remove('loading');
+    typeLetter('今天的信还没写好，稍后再来。');
+  }
+}
+
+function typeLetter(text) {
+  const body = document.getElementById('lBody');
+  const sign = document.getElementById('lSign');
+  body.classList.remove('loading');
+  body.textContent = '';
+  sign.style.display = 'none';
+  let i = 0;
+  function next() {
+    if (i < text.length) {
+      body.textContent += text[i++];
+      setTimeout(next, 32);
+    } else {
+      sign.style.display = 'block';
+    }
+  }
+  next();
+}
+
+// ── REPLIES ──
+function saveReply() {
+  if (!currentViewDay) return;
+  const input = document.getElementById('replyInput');
+  const val = input.value.trim();
+  if (!val) return;
+  const key = repliesStorageKey(currentViewDay);
+  const replies = JSON.parse(localStorage.getItem(key) || '[]');
+  replies.push({ text: val, time: new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}) });
+  localStorage.setItem(key, JSON.stringify(replies));
+  input.value = '';
+  renderReplies(replies);
+}
+
+function loadReplies(dayKey) {
+  const replies = JSON.parse(localStorage.getItem(repliesStorageKey(dayKey)) || '[]');
+  renderReplies(replies);
+}
+
+function renderReplies(replies) {
+  const container = document.getElementById('pastReplies');
+  container.innerHTML = '';
+  replies.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'reply-item';
+    div.innerHTML = `<div class="reply-item-time">${r.time}</div>${r.text}`;
+    container.appendChild(div);
+  });
+}
+
+// ── ARCHIVE ──
+function renderArchive() {
+  const list = document.getElementById('archiveList');
+  list.innerHTML = '';
+
+  // collect all letter keys from localStorage, exclude today
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('nest_letter_')) {
+      const day = k.replace('nest_letter_', '');
+      if (day !== todayKey) keys.push(day);
+    }
+  }
+  keys.sort().reverse(); // newest first
+
+  if (keys.length === 0) {
+    list.innerHTML = '<div class="no-archive">还没有往来的信</div>';
+    return;
+  }
+
+  keys.forEach(day => {
+    const text = localStorage.getItem('nest_letter_' + day) || '';
+    const preview = text.slice(0, 18) + (text.length > 18 ? '…' : '');
+    const card = document.createElement('div');
+    card.className = 'archive-card';
+    card.innerHTML = `<span class="archive-card-date">${fmtDate(day).slice(0,12)}</span><span class="archive-card-preview">${preview}</span>`;
+    card.onclick = () => showLetter(day, true);
+    list.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
