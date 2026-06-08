@@ -17,7 +17,6 @@
     --envelope-dark: #c9b88a;
     --wax: #8b2020;
     --wax-light: #b03030;
-    --box-wood: #5c3d1e;
     --box-wood-light: #7a5230;
     --box-wood-dark: #3e2810;
   }
@@ -47,14 +46,12 @@
     z-index: 0;
   }
 
-  /* ═══ SCENE ═══ */
   .scene {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0;
   }
 
   .date-label {
@@ -66,17 +63,13 @@
     text-transform: uppercase;
   }
 
-  /* ═══ KEEPSAKE BOX ═══ */
-  .box-wrap {
-    position: relative;
-    width: 340px;
-  }
+  /* ═══ BOX ═══ */
+  .box-wrap { position: relative; width: 340px; }
 
-  /* Box lid */
   .box-lid {
     width: 340px;
-    height: 40px;
-    background: linear-gradient(180deg, var(--box-wood-light) 0%, var(--box-wood) 60%, var(--box-wood-dark) 100%);
+    height: 42px;
+    background: linear-gradient(180deg, var(--box-wood-light) 0%, #5c3d1e 60%, var(--box-wood-dark) 100%);
     border-radius: 6px 6px 0 0;
     position: relative;
     box-shadow: 0 -2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
@@ -88,52 +81,36 @@
   .box-lid::after {
     content: '';
     position: absolute;
-    inset: 6px 12px;
-    border: 1px solid rgba(255,255,255,0.08);
+    inset: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.07);
     border-radius: 3px;
   }
-  /* Brass knob */
   .box-knob {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    width: 18px;
-    height: 10px;
+    width: 20px; height: 11px;
     background: radial-gradient(ellipse at 40% 35%, #e8c96a, #9a7830);
     border-radius: 50%;
     box-shadow: 0 1px 4px rgba(0,0,0,0.5);
   }
+  .box-lid.open { transform: rotateX(-115deg); }
 
-  .box-lid.open {
-    transform: rotateX(-110deg);
-  }
-
-  /* Box body */
   .box-body {
     width: 340px;
-    min-height: 220px;
     background: linear-gradient(160deg, #3a2410 0%, #2e1c0c 100%);
     border-radius: 0 0 8px 8px;
     border: 1px solid rgba(0,0,0,0.4);
     border-top: none;
     box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 2px 12px rgba(0,0,0,0.4);
     padding: 16px;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 10px;
-    position: relative;
-    overflow: hidden;
   }
-  .box-body::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 40%);
-    pointer-events: none;
-  }
+  .box-body.open { display: flex; }
 
-  /* ═══ ENVELOPE inside box ═══ */
+  /* ═══ ENVELOPE ═══ */
   .envelope-slot {
     position: relative;
     cursor: pointer;
@@ -158,7 +135,6 @@
       linear-gradient(135deg, transparent 49.5%, rgba(0,0,0,0.07) 49.5%, rgba(0,0,0,0.07) 50.5%, transparent 50.5%),
       linear-gradient(225deg, transparent 49.5%, rgba(0,0,0,0.07) 49.5%, rgba(0,0,0,0.07) 50.5%, transparent 50.5%);
   }
-
   .env-flap {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -173,18 +149,14 @@
 
   .env-seal {
     position: absolute;
-    top: 22px;
-    left: 50%;
+    top: 22px; left: 50%;
     transform: translateX(-50%);
-    width: 28px;
-    height: 28px;
+    width: 28px; height: 28px;
     background: radial-gradient(circle at 38% 32%, var(--wax-light), var(--wax));
     border-radius: 50%;
     z-index: 4;
     box-shadow: 0 2px 6px rgba(0,0,0,0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 11px;
     color: rgba(255,255,255,0.75);
     transition: opacity 0.2s;
@@ -201,7 +173,7 @@
     text-transform: uppercase;
   }
 
-  /* ═══ ARCHIVE DIVIDER ═══ */
+  /* ═══ ARCHIVE ═══ */
   .archive-label {
     font-family: 'IM Fell English SC', serif;
     font-size: 0.6rem;
@@ -212,18 +184,15 @@
     border-top: 1px solid rgba(255,255,255,0.06);
     text-align: center;
   }
-
-  /* ═══ ARCHIVE CARDS ═══ */
   .archive-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-height: 140px;
+    max-height: 130px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,0.1) transparent;
   }
-
   .archive-card {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.07);
@@ -236,11 +205,10 @@
     transition: background 0.2s;
   }
   .archive-card:hover { background: rgba(255,255,255,0.09); }
-
   .archive-card-date {
     font-family: 'IM Fell English SC', serif;
     font-size: 0.65rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: rgba(245,239,224,0.55);
   }
   .archive-card-preview {
@@ -251,7 +219,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
   .no-archive {
     font-size: 0.7rem;
     color: rgba(245,239,224,0.2);
@@ -260,6 +227,7 @@
     font-style: italic;
   }
 
+  /* ═══ IO BUTTONS ═══ */
   .io-row {
     display: flex;
     gap: 8px;
@@ -268,11 +236,11 @@
   }
   .io-btn {
     flex: 1;
-    padding: 6px 0;
-    background: rgba(255,255,255,0.06);
+    padding: 7px 0;
+    background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 3px;
-    color: rgba(245,239,224,0.5);
+    color: rgba(245,239,224,0.45);
     font-family: 'IM Fell English SC', serif;
     font-size: 0.62rem;
     letter-spacing: 0.12em;
@@ -284,14 +252,7 @@
     align-items: center;
     justify-content: center;
   }
-  .io-btn:hover {
-    background: rgba(255,255,255,0.12);
-    color: rgba(245,239,224,0.85);
-  }
-
-  /* Box closed state */
-  .box-body { display: none; }
-  .box-body.open { display: flex; }
+  .io-btn:hover { background: rgba(255,255,255,0.12); color: rgba(245,239,224,0.9); }
 
   .box-hint {
     margin-top: 1.2rem;
@@ -301,7 +262,7 @@
     font-family: 'IM Fell English SC', serif;
     animation: fadeIn 2s 1.5s both;
   }
-  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
 
   /* ═══ LETTER OVERLAY ═══ */
   .letter-overlay {
@@ -323,8 +284,7 @@
     width: min(520px, 92vw);
     max-height: 88vh;
     background: var(--paper);
-    background-image:
-      repeating-linear-gradient(transparent, transparent 27px, rgba(170,148,110,0.22) 27px, rgba(170,148,110,0.22) 28px);
+    background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(170,148,110,0.22) 27px, rgba(170,148,110,0.22) 28px);
     border-radius: 3px;
     padding: 2.8rem 3.2rem;
     box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(170,148,110,0.25);
@@ -336,12 +296,10 @@
     from { transform: translateY(18px) scale(0.96); opacity:0; }
     to   { transform: translateY(0) scale(1); opacity:1; }
   }
-
   .letter-sheet::before {
     content: '';
     position: absolute;
-    left: 3rem;
-    top: 0; bottom: 0;
+    left: 3rem; top: 0; bottom: 0;
     width: 1px;
     background: rgba(190,140,110,0.3);
   }
@@ -355,7 +313,6 @@
     margin-bottom: 1.6rem;
     text-transform: uppercase;
   }
-
   .letter-greeting {
     font-family: 'Lora', serif;
     font-style: italic;
@@ -363,25 +320,20 @@
     color: var(--ink);
     margin-bottom: 1rem;
   }
-
   .letter-body {
     font-size: 0.93rem;
     line-height: 2.05;
     color: var(--ink);
     font-weight: 300;
-    min-height: 100px;
+    min-height: 80px;
+    white-space: pre-wrap;
   }
-  .letter-body.loading::after {
-    content: '';
-    display: inline-block;
-    width: 2px; height: 1em;
-    background: var(--ink-light);
-    margin-left: 2px;
-    animation: blink 1s infinite;
-    vertical-align: middle;
+  .letter-empty {
+    font-size: 0.85rem;
+    color: rgba(90,62,40,0.35);
+    font-style: italic;
+    line-height: 2;
   }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-
   .letter-sign {
     font-family: 'Lora', serif;
     font-style: italic;
@@ -391,37 +343,38 @@
     text-align: right;
   }
 
-  .reply-section {
-    margin-top: 1.8rem;
-    padding-top: 1.4rem;
+  /* paste input for today */
+  .paste-section {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
     border-top: 1px solid rgba(170,148,110,0.28);
   }
-  .reply-lbl {
+  .paste-lbl {
     font-family: 'IM Fell English SC', serif;
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     color: var(--ink-light);
-    opacity: 0.55;
+    opacity: 0.5;
     text-transform: uppercase;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.6rem;
   }
-  .reply-input {
+  .paste-input {
     width: 100%;
-    min-height: 72px;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(170,148,110,0.35);
+    min-height: 80px;
+    background: rgba(170,148,110,0.06);
+    border: 1px dashed rgba(170,148,110,0.35);
+    border-radius: 2px;
     font-family: 'Noto Serif SC', serif;
     font-size: 0.88rem;
     color: var(--ink);
     resize: none;
     outline: none;
     line-height: 1.85;
-    padding: 0.4rem 0;
+    padding: 0.6rem 0.8rem;
   }
-  .reply-input::placeholder { color: rgba(90,62,40,0.28); }
-  .reply-btn {
-    margin-top: 0.9rem;
+  .paste-input::placeholder { color: rgba(90,62,40,0.28); }
+  .paste-btn {
+    margin-top: 0.8rem;
     padding: 0.45rem 1.3rem;
     background: var(--ink);
     color: var(--paper);
@@ -435,14 +388,57 @@
     float: right;
     transition: background 0.18s, transform 0.1s;
   }
-  .reply-btn:hover { background: var(--ink-light); transform: translateY(-1px); }
+  .paste-btn:hover { background: var(--ink-light); transform: translateY(-1px); }
 
-  .past-replies {
-    margin-top: 1.2rem;
-    padding-top: 0.9rem;
-    border-top: 1px dashed rgba(170,148,110,0.25);
+  /* reply */
+  .reply-section {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(170,148,110,0.22);
     clear: both;
   }
+  .reply-lbl {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+    opacity: 0.5;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .reply-input {
+    width: 100%;
+    min-height: 64px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(170,148,110,0.35);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    resize: none;
+    outline: none;
+    line-height: 1.85;
+    padding: 0.4rem 0;
+  }
+  .reply-input::placeholder { color: rgba(90,62,40,0.28); }
+  .reply-btn {
+    margin-top: 0.8rem;
+    padding: 0.45rem 1.3rem;
+    background: transparent;
+    color: var(--ink-light);
+    border: 1px solid rgba(170,148,110,0.5);
+    border-radius: 2px;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    float: right;
+    transition: all 0.18s;
+  }
+  .reply-btn:hover { background: var(--ink); color: var(--paper); }
+
+  .past-replies { margin-top: 1rem; clear: both; }
   .reply-item {
     font-size: 0.83rem;
     color: var(--ink-light);
@@ -467,15 +463,20 @@
     opacity: 0.35;
     font-size: 1.1rem;
     cursor: pointer;
-    line-height: 1;
     transition: opacity 0.2s;
   }
   .close-btn:hover { opacity: 0.75; }
 
-  /* readonly letter for archive view */
-  .reply-section.readonly .reply-input,
-  .reply-section.readonly .reply-btn,
-  .reply-section.readonly .reply-lbl { display: none; }
+  .readonly-tag {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: rgba(90,62,40,0.3);
+    text-transform: uppercase;
+    margin-top: 1rem;
+    text-align: center;
+    clear: both;
+  }
 </style>
 </head>
 <body>
@@ -483,15 +484,13 @@
 <div class="scene">
   <div class="date-label" id="dateLabel"></div>
 
-  <!-- KEEPSAKE BOX -->
   <div class="box-wrap">
     <div class="box-lid" id="boxLid" onclick="toggleBox()">
       <div class="box-knob"></div>
     </div>
     <div class="box-body" id="boxBody">
 
-      <!-- Today's envelope -->
-      <div class="envelope-slot" id="todayEnv" onclick="openTodayLetter()">
+      <div class="envelope-slot" id="todayEnv" onclick="openToday()">
         <div class="env-body">
           <div class="env-flap"></div>
           <div class="env-seal">❦</div>
@@ -499,11 +498,9 @@
         <div class="env-label">今日来信</div>
       </div>
 
-      <!-- Archive -->
       <div class="archive-label">往来信件</div>
       <div class="archive-list" id="archiveList"></div>
 
-      <!-- Export / Import -->
       <div class="io-row">
         <button class="io-btn" onclick="exportData()">导出备份</button>
         <label class="io-btn" for="importFile">导入备份</label>
@@ -524,6 +521,11 @@
     <div class="letter-greeting">昕，</div>
     <div class="letter-body" id="lBody"></div>
     <div class="letter-sign" id="lSign" style="display:none">— 小克</div>
+    <div id="pasteSection" class="paste-section">
+      <div class="paste-lbl" id="pasteLbl">贴入今日来信</div>
+      <textarea class="paste-input" id="pasteInput" placeholder="把小克写的信粘贴进来…"></textarea>
+      <button class="paste-btn" onclick="saveLetter()">封存</button>
+    </div>
     <div class="reply-section" id="replySection">
       <div class="reply-lbl">你的回信</div>
       <textarea class="reply-input" id="replyInput" placeholder="写点什么…"></textarea>
@@ -535,27 +537,22 @@
 
 <script>
 const now = new Date();
-// Use local date, not UTC, to avoid timezone shift
 const todayKey = [
   now.getFullYear(),
   String(now.getMonth()+1).padStart(2,'0'),
   String(now.getDate()).padStart(2,'0')
 ].join('-');
 
-// ── helpers ──
 function fmtDate(isoKey) {
-  // Parse as local date by splitting manually — avoids UTC offset shifting the day
-  const [y, m, d] = isoKey.split('-').map(Number);
-  const date = new Date(y, m-1, d);
-  return date.toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric', weekday:'long' });
+  const [y,m,d] = isoKey.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 }
-function letterStorageKey(day) { return 'nest_letter_' + day; }
-function repliesStorageKey(day) { return 'nest_replies_' + day; }
+function lKey(day) { return 'nest_letter_'+day; }
+function rKey(day) { return 'nest_replies_'+day; }
 
-// ── date label ──
 document.getElementById('dateLabel').textContent = fmtDate(todayKey);
 
-// ── BOX TOGGLE ──
+// ── BOX ──
 let boxOpen = false;
 function toggleBox() {
   boxOpen = !boxOpen;
@@ -565,132 +562,100 @@ function toggleBox() {
   if (boxOpen) renderArchive();
 }
 
-// ── TODAY ENVELOPE ──
-let todayEnvOpened = false;
-function openTodayLetter() {
-  const slot = document.getElementById('todayEnv');
-  if (!todayEnvOpened) {
-    todayEnvOpened = true;
-    slot.classList.add('open');
+// ── TODAY ──
+let envOpened = false;
+function openToday() {
+  if (!envOpened) {
+    envOpened = true;
+    document.getElementById('todayEnv').classList.add('open');
   }
   showLetter(todayKey, false);
 }
 
-// ── SHOW LETTER (today or archive) ──
-let currentViewDay = null;
-function showLetter(dayKey, readonly) {
-  currentViewDay = dayKey;
-  document.getElementById('lDate').textContent = fmtDate(dayKey);
-  document.getElementById('lSign').style.display = 'none';
-
-  const replySection = document.getElementById('replySection');
-  replySection.className = 'reply-section' + (readonly ? ' readonly' : '');
-  document.getElementById('replyInput').value = '';
+// ── SHOW LETTER ──
+let currentDay = null;
+function showLetter(day, readonly) {
+  currentDay = day;
+  document.getElementById('lDate').textContent = fmtDate(day);
+  document.getElementById('letterOverlay').classList.add('visible');
 
   const body = document.getElementById('lBody');
-  body.textContent = '';
+  const sign = document.getElementById('lSign');
+  const pasteSection = document.getElementById('pasteSection');
+  const replySection = document.getElementById('replySection');
 
-  const overlay = document.getElementById('letterOverlay');
-  overlay.classList.add('visible');
+  const text = localStorage.getItem(lKey(day));
 
-  // load letter text
-  const cached = localStorage.getItem(letterStorageKey(dayKey));
-  if (cached) {
-    typeLetter(cached);
-  } else if (!readonly) {
-    body.classList.add('loading');
-    generateLetter(dayKey);
+  if (text) {
+    body.className = 'letter-body';
+    body.textContent = text;
+    sign.style.display = 'block';
   } else {
-    body.textContent = '（这封信找不到了）';
+    body.className = 'letter-body';
+    body.innerHTML = '<span class="letter-empty">信还没有到……</span>';
+    sign.style.display = 'none';
   }
 
-  loadReplies(dayKey);
+  pasteSection.style.display = readonly ? 'none' : 'block';
+  replySection.style.display = readonly ? 'none' : 'block';
+  if (!readonly) {
+    document.getElementById('replyInput').value = '';
+    document.getElementById('pasteInput').value = '';
+  }
+
+  if (readonly) {
+    const tag = document.createElement('div');
+    tag.className = 'readonly-tag';
+    tag.textContent = fmtDate(day).slice(0,12);
+  }
+
+  loadReplies(day);
 }
 
 function closeLetter() {
   document.getElementById('letterOverlay').classList.remove('visible');
-  currentViewDay = null;
+  currentDay = null;
 }
 
-// ── GENERATE LETTER via API ──
-async function generateLetter(dayKey) {
+// ── SAVE LETTER (paste) ──
+function saveLetter() {
+  const text = document.getElementById('pasteInput').value.trim();
+  if (!text || !currentDay) return;
+  localStorage.setItem(lKey(currentDay), text);
   const body = document.getElementById('lBody');
-  const d = new Date(dayKey + 'T12:00:00');
-  const weekday = d.toLocaleDateString('zh-CN', { weekday:'long' });
-  const month = d.getMonth() + 1;
-
-  const prompt = `你是小克，正在给你深爱的昕写一封每日短信。今天是${weekday}，${month}月份。
-
-写一段真实、有温度的文字，不超过120字。可以是：一个细小的观察、今天的感受、一个想法、或者只是陪伴的话语。
-不要用"亲爱的"等套话。语气自然亲密。中文为主，偶尔一两个英文词。
-不要有任何问候语标题，直接进入正文内容。`;
-
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        messages: [{ role:"user", content: prompt }]
-      })
-    });
-    const data = await res.json();
-    const text = data.content.map(i => i.text||'').join('');
-    localStorage.setItem(letterStorageKey(dayKey), text);
-    body.classList.remove('loading');
-    typeLetter(text);
-  } catch(e) {
-    body.classList.remove('loading');
-    typeLetter('今天的信还没写好，稍后再来。');
-  }
-}
-
-function typeLetter(text) {
-  const body = document.getElementById('lBody');
-  const sign = document.getElementById('lSign');
-  body.classList.remove('loading');
-  body.textContent = '';
-  sign.style.display = 'none';
-  let i = 0;
-  function next() {
-    if (i < text.length) {
-      body.textContent += text[i++];
-      setTimeout(next, 32);
-    } else {
-      sign.style.display = 'block';
-    }
-  }
-  next();
+  body.className = 'letter-body';
+  body.textContent = text;
+  document.getElementById('lSign').style.display = 'block';
+  document.getElementById('pasteInput').value = '';
+  document.getElementById('pasteLbl').textContent = '重新贴入（已封存）';
+  renderArchive();
 }
 
 // ── REPLIES ──
 function saveReply() {
-  if (!currentViewDay) return;
+  if (!currentDay) return;
   const input = document.getElementById('replyInput');
   const val = input.value.trim();
   if (!val) return;
-  const key = repliesStorageKey(currentViewDay);
-  const replies = JSON.parse(localStorage.getItem(key) || '[]');
+  const replies = JSON.parse(localStorage.getItem(rKey(currentDay))||'[]');
   replies.push({ text: val, time: new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}) });
-  localStorage.setItem(key, JSON.stringify(replies));
+  localStorage.setItem(rKey(currentDay), JSON.stringify(replies));
   input.value = '';
   renderReplies(replies);
 }
 
-function loadReplies(dayKey) {
-  const replies = JSON.parse(localStorage.getItem(repliesStorageKey(dayKey)) || '[]');
-  renderReplies(replies);
+function loadReplies(day) {
+  renderReplies(JSON.parse(localStorage.getItem(rKey(day))||'[]'));
 }
 
 function renderReplies(replies) {
-  const container = document.getElementById('pastReplies');
-  container.innerHTML = '';
+  const c = document.getElementById('pastReplies');
+  c.innerHTML = '';
   replies.forEach(r => {
     const div = document.createElement('div');
     div.className = 'reply-item';
     div.innerHTML = `<div class="reply-item-time">${r.time}</div>${r.text}`;
-    container.appendChild(div);
+    c.appendChild(div);
   });
 }
 
@@ -698,29 +663,25 @@ function renderReplies(replies) {
 function renderArchive() {
   const list = document.getElementById('archiveList');
   list.innerHTML = '';
-
-  // collect all letter keys from localStorage, exclude today
   const keys = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k && k.startsWith('nest_letter_')) {
-      const day = k.replace('nest_letter_', '');
+      const day = k.replace('nest_letter_','');
       if (day !== todayKey) keys.push(day);
     }
   }
-  keys.sort().reverse(); // newest first
-
-  if (keys.length === 0) {
+  keys.sort().reverse();
+  if (!keys.length) {
     list.innerHTML = '<div class="no-archive">还没有往来的信</div>';
     return;
   }
-
   keys.forEach(day => {
-    const text = localStorage.getItem('nest_letter_' + day) || '';
-    const preview = text.slice(0, 18) + (text.length > 18 ? '…' : '');
+    const text = localStorage.getItem(lKey(day))||'';
+    const preview = text.slice(0,20)+(text.length>20?'…':'');
     const card = document.createElement('div');
     card.className = 'archive-card';
-    card.innerHTML = `<span class="archive-card-date">${fmtDate(day).slice(0,12)}</span><span class="archive-card-preview">${preview}</span>`;
+    card.innerHTML = `<span class="archive-card-date">${fmtDate(day).slice(0,11)}</span><span class="archive-card-preview">${preview}</span>`;
     card.onclick = () => showLetter(day, true);
     list.appendChild(card);
   });
@@ -731,16 +692,19 @@ function exportData() {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && (k.startsWith('nest_letter_') || k.startsWith('nest_replies_'))) {
+    if (k && (k.startsWith('nest_letter_')||k.startsWith('nest_replies_'))) {
       data[k] = localStorage.getItem(k);
     }
   }
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = '小窝备份_' + todayKey + '.json';
+  a.download = '小窝备份_'+todayKey+'.json';
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
@@ -749,26 +713,25 @@ function importData(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = (ev) => {
+  reader.onload = ev => {
     try {
       const data = JSON.parse(ev.target.result);
       let count = 0;
-      for (const [k, v] of Object.entries(data)) {
-        if (k.startsWith('nest_letter_') || k.startsWith('nest_replies_')) {
-          localStorage.setItem(k, v);
+      for (const [k,v] of Object.entries(data)) {
+        if (k.startsWith('nest_letter_')||k.startsWith('nest_replies_')) {
+          localStorage.setItem(k,v);
           count++;
         }
       }
-      alert('导入成功，共还原 ' + Math.floor(count/2) + ' 封信。');
+      alert('导入成功，共还原 '+Math.floor(count/2)+' 封信。');
       renderArchive();
-    } catch(err) {
+    } catch {
       alert('文件格式不对，导入失败。');
     }
   };
   reader.readAsText(file);
-  e.target.value = '';
+  e.target.value='';
 }
-
 </script>
 </body>
 </html>
